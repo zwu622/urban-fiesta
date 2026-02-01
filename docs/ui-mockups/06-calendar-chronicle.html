@@ -1,0 +1,170 @@
+<!-- Calendar Chronicle 园艺日志 -->
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;family=DotGothic16&amp;family=Noto+Sans+SC:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4ade80",
+                        "background-light": "#2c1e14",
+                        "paper": "#e8d5b5",
+                        "wood": "#3d251e",
+                        "wood-dark": "#2a1812",
+                        "ink-red": "#b91c1c",
+                        "ink-blue": "#1d4ed8",
+                        "ink-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "pixel": ["DotGothic16", "sans-serif"],
+                        "display": ["ZCOOL KuaiLe", "Noto Sans SC", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer components {
+            .pixel-corners {
+                clip-path: polygon(
+                    0 4px, 4px 4px, 4px 0,
+                    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+                    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+                    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+                );
+            }
+            .paper-texture {
+                background-color: #e8d5b5;
+                background-image:
+                    radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 100%),
+                    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+                background-blend-mode: multiply;
+                box-shadow: inset 0 0 60px rgba(0,0,0,0.1);
+            }
+            .wood-frame {
+                border: 12px solid #3d251e;
+                outline: 2px solid #5c3b31;
+                box-shadow: 0 10px 0 #1a0f0c, 0 15px 30px rgba(0,0,0,0.5);
+            }
+            .ink-bleed {
+                filter: blur(0.4px) contrast(1.2);
+                text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+            }
+            .pixel-border {
+                border-image-source: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAN0lEQVQImWNgYGBgSGBgYChgYGBgZGBgYGBkYGBgYGRkZGRkYGBgYGRkZGRkYGBgYGRkZGRkYGBgYAsMAEsYAe9O6E9AAAAAAElFTkSuQmCC");
+                border-image-slice: 2;
+                border-width: 2px;
+                border-style: solid;
+            }
+            .ribbon {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+                filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.3));
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light font-pixel text-wood overflow-hidden">
+<div class="relative flex h-screen w-full flex-col p-4 max-w-md mx-auto">
+<div class="absolute top-0 right-10 z-50">
+<div class="ribbon bg-red-600 w-10 h-24 flex flex-col items-center pt-8 gap-4 border-x-2 border-red-800">
+<span class="material-symbols-outlined text-white text-xl">bookmark</span>
+<span class="material-symbols-outlined text-white/50 text-xl">history</span>
+</div>
+</div>
+<div class="absolute left-1 top-6 bottom-10 w-4 bg-wood-dark z-0 rounded-l-md opacity-50"></div>
+<div class="flex-1 flex flex-col wood-frame rounded-sm paper-texture overflow-hidden relative z-10">
+<div class="flex items-center p-4 justify-between border-b-4 border-wood/20">
+<button class="pixel-border border-wood/40 p-1 active:bg-wood/10">
+<span class="material-symbols-outlined text-wood text-xl">chevron_left</span>
+</button>
+<div class="text-center">
+<h1 class="font-display text-2xl text-wood ink-bleed tracking-tight">园艺日志 Chronicle</h1>
+<p class="text-wood/60 text-[10px] tracking-widest -mt-1">OCTOBER · 霜降之月</p>
+</div>
+<button class="pixel-border border-wood/40 p-1 active:bg-wood/10">
+<span class="material-symbols-outlined text-wood text-xl">chevron_right</span>
+</button>
+</div>
+<div class="flex-1 p-3 overflow-y-auto">
+<div class="grid grid-cols-7 mb-2 border-b-2 border-wood/10">
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">日</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">一</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">二</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">三</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">四</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">五</p>
+<p class="text-wood/40 text-[10px] h-6 flex items-center justify-center">六</p>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<div class="aspect-square opacity-20 border-b border-r border-wood/10 flex items-center justify-center text-[10px]">28</div>
+<div class="aspect-square opacity-20 border-b border-r border-wood/10 flex items-center justify-center text-[10px]">29</div>
+<div class="aspect-square opacity-20 border-b border-r border-wood/10 flex items-center justify-center text-[10px]">30</div>
+<button class="aspect-square border border-wood/5 flex flex-col items-center justify-between p-1 hover:bg-white/20">
+<span class="text-[10px] self-start leading-none opacity-60">1</span>
+<div class="ink-bleed text-ink-blue font-bold text-xs pixel-border px-1 border-ink-blue/30 rotate-3">平</div>
+</button>
+<button class="aspect-square border border-wood/5 flex flex-col items-center justify-between p-1 hover:bg-white/20">
+<span class="text-[10px] self-start leading-none opacity-60">2</span>
+<div class="ink-bleed text-ink-red font-bold text-xs pixel-border px-1 border-ink-red/30 -rotate-2">吉</div>
+</button>
+<button class="aspect-square border-2 border-primary bg-primary/10 flex flex-col items-center justify-between p-1">
+<span class="text-[10px] self-start leading-none font-bold text-wood">3</span>
+<span class="material-symbols-outlined text-green-700 text-xs ink-bleed">potted_plant</span>
+<div class="ink-bleed text-ink-red font-bold text-xs pixel-border px-1 border-ink-red/30 rotate-1">吉</div>
+</button>
+<button class="aspect-square border border-wood/5 flex flex-col items-center justify-between p-1 hover:bg-white/20">
+<span class="text-[10px] self-start leading-none opacity-60">4</span>
+<div class="ink-bleed text-ink-dark font-bold text-xs pixel-border px-1 border-ink-dark/30 rotate-6">忌</div>
+</button>
+</div>
+<div class="mt-8 flex flex-col items-center gap-2">
+<div class="h-px w-24 bg-wood/10"></div>
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<div class="ink-bleed text-ink-red font-bold text-[10px] pixel-border px-1 border-ink-red/30">吉</div>
+<span class="text-[9px] opacity-60">Lucky</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="ink-bleed text-ink-blue font-bold text-[10px] pixel-border px-1 border-ink-blue/30">平</div>
+<span class="text-[9px] opacity-60">Normal</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="ink-bleed text-ink-dark font-bold text-[10px] pixel-border px-1 border-ink-dark/30">忌</div>
+<span class="text-[9px] opacity-60">Avoid</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-wood/5 border-t-2 border-wood/10 italic text-[10px] text-wood/60 text-center">
+                * 植物的呼吸是时光的印记...
+            </div>
+</div>
+<div class="fixed bottom-0 left-0 w-full h-20 bg-wood-dark border-t-4 border-wood flex justify-around items-center px-6 pb-4">
+<button class="flex flex-col items-center gap-1 text-paper/40">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[8px] font-bold tracking-tighter">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<div class="relative">
+<span class="material-symbols-outlined">auto_stories</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+</div>
+<span class="text-[8px] font-bold tracking-tighter">DIARY</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-paper/40">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[8px] font-bold tracking-tighter">TOOLS</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-paper/40">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[8px] font-bold tracking-tighter">META</span>
+</button>
+</div>
+</div>
+</body></html>

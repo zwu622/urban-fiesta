@@ -384,6 +384,47 @@ Planned modules (must use `Activity` interface):
 
 ---
 
+## UI Design System
+
+The UI follows an **RPG-inspired, pixel-art aesthetic** blending classic game visuals with Chinese almanac traditions.
+
+### Design Principles
+- **Warm & Cozy** - Parchment textures, wood frames, earthy tones
+- **Pixel Perfect** - Crisp pixel borders, 8-bit inspired icons
+- **Bilingual** - Chinese primary with English subtitles
+- **Non-Punitive** - No aggressive colors, no pressure indicators
+
+### Color Palette
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Primary (Green) | `#4c9a4c` | Buttons, growth states |
+| Wood | `#5d4037` | Borders, frames |
+| Parchment | `#f4e4bc` | Backgrounds |
+| Ink Red | `#b91c1c` | 吉 (Lucky) stamps |
+| Ink Blue | `#1d4ed8` | 平 (Neutral) stamps |
+
+### Key Screens
+1. **Daily Opening (晨间播报)** - Morning fortune reveal with mascot
+2. **Garden Planning (土地规划)** - Area setup with GPS/presets
+3. **Seed Selection (种子库)** - Seed catalog with rarity cards
+4. **Garden Layout (种植布局)** - Isometric tile planting
+5. **Growth Tracking (生长记录)** - Plant progress with stages
+6. **Calendar Chronicle (园艺日志)** - Monthly calendar with stamps
+7. **Overview Dashboard (今日概览)** - Quest-style task list
+
+### UI Resources
+- Full design documentation: `docs/UI_DESIGN_SYSTEM.md`
+- HTML mockups: `docs/ui-mockups/*.html`
+
+### Fonts
+```css
+font-pixel: "VT323", "Press Start 2P", monospace;
+font-display: "ZCOOL KuaiLe", cursive;
+font-body: "Noto Sans SC", sans-serif;
+```
+
+---
+
 ## Quick Reference
 
 ### Fortune Tiers
