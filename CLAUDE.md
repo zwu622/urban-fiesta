@@ -21,6 +21,27 @@
 
 ---
 
+## Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Run database migrations
+npm run db:migrate
+
+# Run CLI demo
+npm run demo -- --date 2026-01-31 --timezone America/Los_Angeles
+
+# Verify determinism (same date = same result)
+npm run demo -- --date 2026-01-31 --verify
+
+# Run tests
+npm test
+```
+
+---
+
 ## Core Design Constraints (NEVER VIOLATE)
 
 These are **hard rules** that must never be broken:
@@ -33,6 +54,49 @@ These are **hard rules** that must never be broken:
 | **Daily reveal once per day** | Same date → same result → cached |
 | **Inaction is valid** | System records memory, not rewards |
 | **No progression currency** | No XP, no currency, no loot |
+
+---
+
+## Project Structure
+
+```
+src/
+├── activities/              # Activity modules
+│   ├── gardening/           # v1 primary activity
+│   │   └── index.ts         # GardeningActivity implementation
+│   └── index.ts             # Activity registry
+├── cli/
+│   └── demo.ts              # CLI demo application
+├── core/
+│   ├── calendar/            # Lunar calendar & solar terms
+│   │   ├── types.ts         # Provider interfaces
+│   │   ├── stub-provider.ts # Stub implementation (replace for prod)
+│   │   └── index.ts
+│   ├── chronicle/           # Memory/logging system
+│   │   └── index.ts         # ChronicleService
+│   └── fortune/             # Fortune engine
+│       ├── engine.ts        # FortuneEngine (deterministic)
+│       ├── engine.test.ts   # Determinism tests
+│       └── index.ts
+├── models/
+│   ├── types.ts             # All domain types
+│   ├── validators.ts        # Zod runtime validators
+│   └── index.ts
+├── rules/
+│   └── huangli_rules_v1.json # Rule table for fortune engine
+├── storage/
+│   ├── db.ts                # SQLite helper (better-sqlite3)
+│   ├── migrate.ts           # Migration runner
+│   ├── migrations/
+│   │   ├── v1.ts            # Initial schema
+│   │   └── index.ts
+│   └── repositories/
+│       ├── fortune-repository.ts
+│       ├── chronicle-repository.ts
+│       ├── action-log-repository.ts
+│       └── settings-repository.ts
+└── index.ts                 # Main exports
+```
 
 ---
 
@@ -52,7 +116,7 @@ These are **hard rules** that must never be broken:
   └── Activity-specific mapping
 
 [ Game State Layer ]
-  ├── DailyFortune
+  ├── DailyFortune (cached by date+tz+settings)
   ├── Activity States (Gardening, Foraging, Fishing, etc.)
   ├── Object States (Plants, Resources)
   └── Chronicle (memory log)
@@ -63,6 +127,136 @@ These are **hard rules** that must never be broken:
   ├── Planning UI
   └── Tracking UI
 ```
+
+---
+
+## Database Schema (SQLite)
+
+### Tables
+
+| Table | Purpose | Primary Key |
+|-------|---------|-------------|
+| `daily_fortunes` | Cached fortune results | (date, timezone, settings_hash) |
+| `chronicle_entries` | Daily memory log | date |
+| `action_logs` | Individual action records | id (autoincrement) |
+| `user_settings` | User preferences | id = 1 (single row) |
+| `schema_version` | Migration tracking | version |
+
+### Cache Key
+Fortune results are cached by: `date + timezone + settingsHash`
+
+The `settingsHash` is a deterministic hash of user settings that affect fortune generation (currently: `earthworkLevel` and `locale`).
+
+---
+
+## Key Modules
+
+### FortuneEngine (`src/core/fortune/engine.ts`)
+
+Deterministic rule engine for generating DailyFortune.
+
+```typescript
+const engine = getFortuneEngine();
+const result = engine.getDailyFortune({
+  gregorianDate: '2026-01-31',
+  timezone: 'America/Los_Angeles',
+  settings: userSettings,
+});
+
+// result.fortune: DailyFortune
+// result.fromCache: boolean
+// result.cacheKey: FortuneCacheKey
+```
+
+**How it works:**
+1. Check cache for existing fortune (same date+tz+settings)
+2. If cached, return immediately
+3. If not, get calendar info (lunar date, solar term)
+4. Find matching rules from `huangli_rules_v1.json`
+5. Calculate fortune tier from rule modifiers
+6. Calculate action weights and select top recommended/taboo
+7. Cache result and return
+
+### Calendar Provider (`src/core/calendar/`)
+
+Interface for lunar calendar and solar term calculations.
+
+**Current:** Stub provider with simplified calculations (NOT astronomically accurate)
+
+**To replace with real implementation:**
+1. Install `lunar-javascript` or similar package
+2. Create new provider implementing `CalendarProvider` interface
+3. Update `getCalendarProvider()` in `index.ts`
+
+### Chronicle Service (`src/core/chronicle/`)
+
+Records what users did each day. NOT a reward system.
+
+```typescript
+const service = getChronicleService();
+
+// Log actions
+service.logActions(date, [ActionType.WATER, ActionType.WEED], 'gardening', fortuneTier);
+
+// Get entry
+const entry = service.getEntry(date);
+```
+
+### Activity Interface (`src/models/types.ts`)
+
+All activity modules must implement:
+
+```typescript
+interface Activity {
+  readonly id: string;
+  readonly name: string;
+  getTodaySuggestions(fortune: DailyFortune, env: Environment): ActionType[];
+  logAction(action: ActionType, targetId?: string, notes?: string): void;
+  updateStates(): void;
+}
+```
+
+---
+
+## Rule Table Format (`src/rules/huangli_rules_v1.json`)
+
+```json
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "spring_planting",
+      "conditions": {
+        "solarTerms": ["LiChun", "YuShui"],
+        "lunarMonths": [1, 2],
+        "lunarDays": [1, 2, 3],
+        "earthworkLevel": "HEAVY"
+      },
+      "fortuneModifier": 1,
+      "recommendedWeights": [
+        { "action": "SOW", "weight": 30 }
+      ],
+      "tabooWeights": [
+        { "action": "HARVEST", "weight": 10 }
+      ]
+    }
+  ],
+  "baseWeights": [...],
+  "commentaries": {
+    "GREAT_spring": "春回大地...",
+    ...
+  }
+}
+```
+
+**Fortune Tier Calculation:**
+- Sum all matching rule `fortuneModifier` values
+- Map: ≥2 → GREAT, ≥1 → GOOD, ≥-1 → NEUTRAL, <-1 → AVOID
+
+**Action Selection:**
+- Sum weights from base + matching rules
+- Sort by weight DESC, then action name ASC (stable tiebreak)
+- Take top N actions
 
 ---
 
@@ -84,116 +278,74 @@ interface DailyFortune {
 
 ### ActionType (Fixed Enum)
 ```typescript
-enum ActionType {
-  SOW,
-  SEEDLING,
-  TRANSPLANT,
-  WATER,
-  FERTILIZE,
-  LOOSEN_SOIL,
-  WEED,
-  PRUNE,
-  TRAIN,
-  MULCH,
-  PEST_CHECK,
-  HARVEST,
-  ORGANIZE
-}
+const ActionType = {
+  SOW, SEEDLING, TRANSPLANT, WATER, FERTILIZE,
+  LOOSEN_SOIL, WEED, PRUNE, TRAIN, MULCH,
+  PEST_CHECK, HARVEST, ORGANIZE
+} as const;
 ```
 
-### Plant System
+### UserSettings
 ```typescript
-interface PlantDefinition {
-  id: string;
-  name: string;
-  hardinessZones: number[];
-  sunRequirement: "FULL" | "PARTIAL" | "SHADE";
-  spacing: number;
-  sowMethod: "DIRECT" | "TRANSPLANT";
-  containerAllowed: boolean;
-  companionGood: string[];
-  companionAvoid: string[];
-}
-
-interface PlantingInstance {
-  id: string;
-  plantId: string;
-  gardenAreaId: string;
-  stage: PlantStage;
-  progress: number;     // monotonic, never negative
-}
-
-enum PlantStage {
-  SEED,
-  SPROUT,
-  SEEDLING,
-  VEGETATIVE,
-  FLOWERING,
-  FRUITING,
-  WITHERED,
-  FINISHED
-}
-```
-
-### Garden Area
-```typescript
-interface GardenArea {
-  id: string;
-  geometry: Geometry;
-  area: number;
-  perimeter: number;
-  sunExposure: "FULL" | "PARTIAL" | "SHADE";
-}
-```
-
-### Chronicle Entry
-```typescript
-interface ChronicleEntry {
-  date: string;
-  activityType: string;
-  actionsTaken: ActionType[];
-  fortuneTier: string;
-  summaryTextId: string;
-}
-```
-
-### Activity Interface
-```typescript
-interface Activity {
-  getTodaySuggestions(fortune: DailyFortune, env: Environment): ActionType[];
-  logAction(action: ActionType, targetId?: string): void;
-  updateStates(): void;
+interface UserSettings {
+  timezone: string;           // IANA timezone
+  units: 'metric' | 'imperial';
+  earthworkLevel: 'LIGHT' | 'HEAVY';
+  locale: string;
 }
 ```
 
 ---
 
-## Daily Game Loop
+## Development
 
+### Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run build` | Compile TypeScript |
+| `npm run demo` | Run CLI demo |
+| `npm run test` | Run tests |
+| `npm run db:migrate` | Run database migrations |
+
+### Testing
+
+```bash
+# Run all tests
+npm test
+
+# Watch mode
+npm run test:watch
+
+# Specific test
+npx vitest run src/core/fortune/engine.test.ts
 ```
-On first app open of the day:
-  1. Generate DailyFortune (deterministic from date + timezone)
-  2. Cache DailyFortune by YYYY-MM-DD + timezone
-  3. Present "Morning Announcement" via mascot
 
-Throughout the day:
-  4. User logs 0..n actions
-  5. Update object states (soft progression)
-  6. Append Chronicle entry
+### Adding a New Activity
 
-Next day:
-  7. Repeat from step 1
-```
+1. Create `src/activities/myactivity/index.ts`
+2. Implement `Activity` interface
+3. Register in `src/activities/index.ts`:
+   ```typescript
+   activityRegistry.set('myactivity', getMyActivity);
+   ```
+
+### Replacing Calendar Stub
+
+1. Install real library: `npm install lunar-javascript`
+2. Create `src/core/calendar/real-provider.ts`
+3. Implement `CalendarProvider` interface
+4. Update `getCalendarProvider()` in `src/core/calendar/index.ts`
 
 ---
 
 ## Key Implementation Rules
 
 ### Fortune Engine
-- Input: Gregorian date, Lunar date, Solar term, earthworkLevel (LIGHT | HEAVY)
+- Input: Gregorian date, Lunar date, Solar term, earthworkLevel
 - Output: Fortune tier, weighted action suggestions
-- Implementation: Rule-table driven (JSON or DSL), versionable (e.g., `huangli_rules_v1.json`)
 - **No hard-coded randomness**
+- Rule table driven, versionable
 
 ### Plant State Rules
 - Stage changes are **user-confirmed only**
@@ -206,41 +358,9 @@ Next day:
 - Empty entries are allowed
 - **Never auto-filled retroactively**
 
-### Mascot (Frog)
-- Presentation layer only (no game logic)
-- Animation triggers once per day
-- Subsequent opens show cached card, no reroll
-
----
-
-## Future Activity Modules
-
-Planned modules that must use the same `Activity` interface:
-- Foraging
-- Shore Foraging (Tide-based)
-- Fishing
-
-**Architecture requirement:** New activities must be addable without refactoring core loop.
-
----
-
-## Technical Requirements
-
-### Storage
-- Local-first storage (SQLite / Realm / CoreData)
-- No accounts, no cloud sync (v1)
-- App must be fully usable offline
-
-### Stability
-- Deterministic output for same date
-- System stable for 30+ days of continuous state
-- User can do nothing for a week without breaking state
-
 ---
 
 ## Explicit Non-Goals (DO NOT IMPLEMENT)
-
-These features are **explicitly forbidden**:
 
 - Random gacha rolls
 - Currency systems
@@ -253,61 +373,47 @@ These features are **explicitly forbidden**:
 
 ---
 
-## Development Conventions
+## Future Activity Modules
 
-### Code Style
-- TypeScript for type safety
-- Prefer pure functions for deterministic logic
-- Separate presentation from business logic
-- All calendar/fortune logic must be testable with fixed dates
+Planned modules (must use `Activity` interface):
+- Foraging
+- Shore Foraging (Tide-based)
+- Fishing
 
-### Testing
-- Fortune engine must have deterministic tests
-- Same input date must always produce same output
-- Test offline functionality
-
-### File Organization (Recommended)
-```
-src/
-├── core/
-│   ├── fortune/        # DailyFortune generation
-│   ├── calendar/       # Lunar calendar, solar terms
-│   └── chronicle/      # Memory/logging system
-├── activities/
-│   ├── gardening/      # v1 primary activity
-│   ├── foraging/       # Future
-│   └── fishing/        # Future
-├── models/             # Data types and interfaces
-├── storage/            # Persistence layer
-└── presentation/       # UI components
-```
-
-### Commit Messages
-- Use conventional commits format
-- Prefix with feature area: `feat(fortune):`, `fix(gardening):`, etc.
+**Architecture requirement:** New activities must be addable without refactoring core loop.
 
 ---
 
 ## Quick Reference
 
-### User Settings
-- `earthworkLevel`: LIGHT | HEAVY (affects Huangli recommendations)
-
-### Sun Exposure Types
-- FULL | PARTIAL | SHADE
-
 ### Fortune Tiers
-- GREAT | GOOD | NEUTRAL | AVOID
+- `GREAT` (大吉) - modifier sum ≥ 2
+- `GOOD` (吉) - modifier sum ≥ 1
+- `NEUTRAL` (平) - modifier sum ≥ -1
+- `AVOID` (不宜) - modifier sum < -1
 
-### Plant Stages (in order)
-1. SEED
-2. SPROUT
-3. SEEDLING
-4. VEGETATIVE
-5. FLOWERING
-6. FRUITING
-7. WITHERED
-8. FINISHED
+### Solar Terms (24节气)
+Spring: LiChun, YuShui, JingZhe, ChunFen, QingMing, GuYu
+Summer: LiXia, XiaoMan, MangZhong, XiaZhi, XiaoShu, DaShu
+Autumn: LiQiu, ChuShu, BaiLu, QiuFen, HanLu, ShuangJiang
+Winter: LiDong, XiaoXue, DaXue, DongZhi, XiaoHan, DaHan
+
+### Action Names (Chinese)
+| Action | Chinese |
+|--------|---------|
+| SOW | 播种 |
+| SEEDLING | 育苗 |
+| TRANSPLANT | 移栽 |
+| WATER | 浇水 |
+| FERTILIZE | 施肥 |
+| LOOSEN_SOIL | 松土 |
+| WEED | 除草 |
+| PRUNE | 修剪 |
+| TRAIN | 引蔓 |
+| MULCH | 覆盖 |
+| PEST_CHECK | 检查虫害 |
+| HARVEST | 收获 |
+| ORGANIZE | 整理 |
 
 ---
 

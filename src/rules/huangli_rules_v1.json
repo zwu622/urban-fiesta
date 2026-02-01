@@ -1,0 +1,183 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "spring_planting",
+      "conditions": {
+        "solarTerms": ["LiChun", "YuShui", "JingZhe", "ChunFen"]
+      },
+      "fortuneModifier": 1,
+      "recommendedWeights": [
+        { "action": "SOW", "weight": 30 },
+        { "action": "SEEDLING", "weight": 25 },
+        { "action": "TRANSPLANT", "weight": 20 },
+        { "action": "LOOSEN_SOIL", "weight": 15 }
+      ],
+      "tabooWeights": [
+        { "action": "HARVEST", "weight": 10 }
+      ]
+    },
+    {
+      "id": "spring_growth",
+      "conditions": {
+        "solarTerms": ["QingMing", "GuYu"]
+      },
+      "fortuneModifier": 1,
+      "recommendedWeights": [
+        { "action": "WATER", "weight": 25 },
+        { "action": "FERTILIZE", "weight": 25 },
+        { "action": "TRANSPLANT", "weight": 20 },
+        { "action": "WEED", "weight": 15 }
+      ],
+      "tabooWeights": []
+    },
+    {
+      "id": "summer_early",
+      "conditions": {
+        "solarTerms": ["LiXia", "XiaoMan"]
+      },
+      "fortuneModifier": 0,
+      "recommendedWeights": [
+        { "action": "WATER", "weight": 30 },
+        { "action": "MULCH", "weight": 25 },
+        { "action": "PEST_CHECK", "weight": 20 },
+        { "action": "TRAIN", "weight": 15 }
+      ],
+      "tabooWeights": [
+        { "action": "TRANSPLANT", "weight": 15 }
+      ]
+    },
+    {
+      "id": "summer_hot",
+      "conditions": {
+        "solarTerms": ["MangZhong", "XiaZhi", "XiaoShu", "DaShu"]
+      },
+      "fortuneModifier": -1,
+      "recommendedWeights": [
+        { "action": "WATER", "weight": 35 },
+        { "action": "MULCH", "weight": 20 },
+        { "action": "PEST_CHECK", "weight": 20 }
+      ],
+      "tabooWeights": [
+        { "action": "TRANSPLANT", "weight": 25 },
+        { "action": "SOW", "weight": 20 },
+        { "action": "LOOSEN_SOIL", "weight": 15 }
+      ]
+    },
+    {
+      "id": "autumn_harvest",
+      "conditions": {
+        "solarTerms": ["LiQiu", "ChuShu", "BaiLu", "QiuFen"]
+      },
+      "fortuneModifier": 2,
+      "recommendedWeights": [
+        { "action": "HARVEST", "weight": 35 },
+        { "action": "PRUNE", "weight": 20 },
+        { "action": "ORGANIZE", "weight": 20 }
+      ],
+      "tabooWeights": []
+    },
+    {
+      "id": "autumn_late",
+      "conditions": {
+        "solarTerms": ["HanLu", "ShuangJiang"]
+      },
+      "fortuneModifier": 1,
+      "recommendedWeights": [
+        { "action": "HARVEST", "weight": 25 },
+        { "action": "MULCH", "weight": 25 },
+        { "action": "ORGANIZE", "weight": 20 }
+      ],
+      "tabooWeights": [
+        { "action": "SOW", "weight": 10 }
+      ]
+    },
+    {
+      "id": "winter_dormant",
+      "conditions": {
+        "solarTerms": ["LiDong", "XiaoXue", "DaXue", "DongZhi"]
+      },
+      "fortuneModifier": 0,
+      "recommendedWeights": [
+        { "action": "ORGANIZE", "weight": 30 },
+        { "action": "PRUNE", "weight": 25 },
+        { "action": "MULCH", "weight": 20 }
+      ],
+      "tabooWeights": [
+        { "action": "SOW", "weight": 20 },
+        { "action": "TRANSPLANT", "weight": 20 },
+        { "action": "WATER", "weight": 10 }
+      ]
+    },
+    {
+      "id": "winter_cold",
+      "conditions": {
+        "solarTerms": ["XiaoHan", "DaHan"]
+      },
+      "fortuneModifier": -1,
+      "recommendedWeights": [
+        { "action": "ORGANIZE", "weight": 35 },
+        { "action": "PRUNE", "weight": 25 }
+      ],
+      "tabooWeights": [
+        { "action": "SOW", "weight": 25 },
+        { "action": "TRANSPLANT", "weight": 25 },
+        { "action": "FERTILIZE", "weight": 15 }
+      ]
+    },
+    {
+      "id": "heavy_earthwork_bonus",
+      "conditions": {
+        "earthworkLevel": "HEAVY"
+      },
+      "fortuneModifier": 0,
+      "recommendedWeights": [
+        { "action": "LOOSEN_SOIL", "weight": 15 },
+        { "action": "WEED", "weight": 10 },
+        { "action": "TRANSPLANT", "weight": 10 }
+      ],
+      "tabooWeights": []
+    },
+    {
+      "id": "lunar_new_month",
+      "conditions": {
+        "lunarDays": [1, 2, 3]
+      },
+      "fortuneModifier": 1,
+      "recommendedWeights": [
+        { "action": "SOW", "weight": 20 },
+        { "action": "SEEDLING", "weight": 15 }
+      ],
+      "tabooWeights": []
+    }
+  ],
+  "baseWeights": [
+    { "action": "SOW", "weight": 10 },
+    { "action": "SEEDLING", "weight": 10 },
+    { "action": "TRANSPLANT", "weight": 10 },
+    { "action": "WATER", "weight": 15 },
+    { "action": "FERTILIZE", "weight": 10 },
+    { "action": "LOOSEN_SOIL", "weight": 10 },
+    { "action": "WEED", "weight": 10 },
+    { "action": "PRUNE", "weight": 10 },
+    { "action": "TRAIN", "weight": 5 },
+    { "action": "MULCH", "weight": 10 },
+    { "action": "PEST_CHECK", "weight": 10 },
+    { "action": "HARVEST", "weight": 10 },
+    { "action": "ORGANIZE", "weight": 10 }
+  ],
+  "commentaries": {
+    "GREAT_spring": "春回大地，万物复苏，宜播种耕作。",
+    "GREAT_autumn": "秋高气爽，硕果累累，宜收获整理。",
+    "GREAT_default": "诸事皆宜，可放心劳作。",
+    "GOOD_spring": "春意渐浓，适合照料作物。",
+    "GOOD_summer": "阳光充足，注意浇水防暑。",
+    "GOOD_autumn": "天气转凉，收获正当时。",
+    "GOOD_winter": "冬日养息，适度整理。",
+    "GOOD_default": "天时尚可，可适度劳作。",
+    "NEUTRAL_default": "平淡之日，随心而动。",
+    "AVOID_hot": "暑热难当，宜静不宜动。",
+    "AVOID_cold": "天寒地冻，宜养精蓄锐。",
+    "AVOID_default": "今日宜休息，勿强求。"
+  }
+}
