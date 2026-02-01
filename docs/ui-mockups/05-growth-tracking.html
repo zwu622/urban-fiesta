@@ -1,0 +1,175 @@
+<!-- Growth Tracking 生长记录 -->
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=Noto+Sans+SC:wght@400;700&amp;family=ZCOOL+KuaiLe&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "parchment": "#f4e4bc",
+                        "parchment-dark": "#dcc79b",
+                        "wood-dark": "#4a2c2a",
+                        "wood-light": "#8b5a2b",
+                        "toody-green": "#4c9a4c",
+                        "toody-leaf": "#76b947",
+                    },
+                    fontFamily: {
+                        "pixel": ["VT323", "ZCOOL KuaiLe", "monospace"],
+                        "display": ["Noto Sans SC", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border {
+                border-style: solid;
+                border-width: 4px;
+                border-image-slice: 2;
+                border-image-width: 2;
+                border-image-outset: 0;
+                border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path d='M2 0h2v2h2v2H4v2H2V4H0V2h2z' fill='%234a2c2a'/></svg>");
+            }
+            .pixel-shadow {
+                box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.2);
+            }
+            .vine-progress {
+                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'><path d='M0 6 Q 6 2 12 6 T 24 6' stroke='%234c9a4c' stroke-width='3' fill='none' /><path d='M4 3 L6 1 L8 3 Z M16 9 L18 11 L20 9 Z' fill='%2376b947' /></svg>");
+                background-repeat: repeat-x;
+                background-size: 48px 24px;
+            }
+            .parchment-texture {
+                background-color: #f4e4bc;
+                background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            }
+            .rpg-bubble {
+                position: relative;
+                background: white;
+                border: 4px solid #4a2c2a;
+                box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+            }
+            .rpg-bubble::after {
+                content: '';
+                position: absolute;
+                left: 20px;
+                bottom: -12px;
+                width: 12px;
+                height: 12px;
+                background: white;
+                border-right: 4px solid #4a2c2a;
+                border-bottom: 4px solid #4a2c2a;
+                transform: rotate(45deg);
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-sprite {
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body class="bg-[#2d1b1a] font-display text-wood-dark">
+<div class="relative flex min-h-screen w-full flex-col max-w-[480px] mx-auto bg-parchment parchment-texture shadow-2xl border-x-8 border-wood-dark">
+<div class="flex items-center p-6 justify-between">
+<div class="size-10 flex items-center justify-center bg-wood-light pixel-border text-white cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="font-pixel text-3xl font-bold tracking-tight text-wood-dark">生长记录</h2>
+<div class="size-10 flex items-center justify-center bg-wood-light pixel-border text-white cursor-pointer">
+<span class="material-symbols-outlined text-xl">share</span>
+</div>
+</div>
+<div class="px-4">
+<div class="relative w-full aspect-square bg-[#e8d5a7] pixel-border overflow-hidden flex items-center justify-center bg-no-repeat bg-center bg-cover" style='background-color: #76b947;'>
+<div class="absolute top-4 left-4 bg-white/90 px-3 py-1 pixel-border flex items-center gap-2">
+<span class="material-symbols-outlined text-toody-green">eco</span>
+<span class="font-pixel text-xl uppercase">生长期</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4">
+<h1 class="font-pixel text-4xl text-wood-dark mb-1">向日葵</h1>
+<p class="text-toody-green font-bold text-sm">种植于 2023.10.01 · 陪伴 12 天</p>
+</div>
+<div class="mx-4 p-6 bg-[#efe0b1] pixel-border mb-6">
+<h3 class="font-pixel text-2xl mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span> 生长进度
+            </h3>
+<div class="relative flex justify-between items-center px-2">
+<div class="absolute h-4 left-4 right-4 top-4 bg-[#dcc79b]/50 rounded-full"></div>
+<div class="absolute h-6 left-4 w-[60%] top-3 vine-progress z-0"></div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="size-12 bg-white pixel-border flex items-center justify-center">
+<span class="material-symbols-outlined text-toody-green">grain</span>
+</div>
+<span class="font-pixel text-sm">种子</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="size-12 bg-white pixel-border flex items-center justify-center">
+<span class="material-symbols-outlined text-toody-green">potted_plant</span>
+</div>
+<span class="font-pixel text-sm">发芽</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 scale-110">
+<div class="size-14 bg-toody-green pixel-border flex items-center justify-center text-white ring-4 ring-toody-green/20">
+<span class="material-symbols-outlined text-3xl">yard</span>
+</div>
+<span class="font-pixel text-base font-bold text-wood-dark">生长期</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 opacity-40">
+<div class="size-10 bg-white pixel-border flex items-center justify-center">
+<span class="material-symbols-outlined">local_florist</span>
+</div>
+<span class="font-pixel text-sm">结果</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 opacity-40">
+<div class="size-10 bg-white pixel-border flex items-center justify-center">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<span class="font-pixel text-sm">枯萎</span>
+</div>
+</div>
+</div>
+<div class="px-4 mb-8">
+<button class="w-full bg-wood-light hover:bg-wood-dark text-white pixel-border px-6 py-4 flex items-center justify-center gap-3 transition-colors active:translate-y-1">
+<span class="material-symbols-outlined">photo_camera</span>
+<span class="font-pixel text-2xl uppercase tracking-wider">记录今日状态</span>
+</button>
+</div>
+<div class="px-6 mb-8 mt-auto">
+<div class="flex gap-4 items-end">
+<div class="size-16 shrink-0 bg-toody-green pixel-border flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-white">face</span>
+</div>
+<div class="rpg-bubble p-4 flex-1">
+<h4 class="font-pixel text-lg text-toody-green mb-1 uppercase tracking-tight">Toody 的建议</h4>
+<p class="text-wood-dark text-sm leading-relaxed font-bold">
+                        "阳光好像稍微有点太强烈了，它看起来需要一点阴凉。"
+                    </p>
+</div>
+</div>
+</div>
+<div class="p-6 border-t-4 border-wood-dark bg-parchment-dark flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-pixel text-lg text-wood-dark/60 uppercase">健康指数</span>
+<div class="flex items-center gap-2">
+<span class="font-pixel text-4xl text-toody-green">92%</span>
+<span class="material-symbols-outlined text-toody-green text-sm">favorite</span>
+</div>
+</div>
+<div class="flex -space-x-2">
+<div class="size-10 pixel-border bg-yellow-400"></div>
+<div class="size-10 pixel-border bg-blue-400"></div>
+<div class="size-10 pixel-border bg-wood-light flex items-center justify-center text-white font-pixel text-lg">+4</div>
+</div>
+</div>
+</div>
+</body></html>

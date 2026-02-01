@@ -1,0 +1,201 @@
+<!-- Seed Selection 种子库 -->
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c9a4c",
+                        "wood-dark": "#3d251e",
+                        "wood-light": "#5d3a30",
+                        "parchment": "#f4e4bc",
+                        "parchment-dark": "#e0cc9d",
+                    },
+                    fontFamily: {
+                        "pixel": ["VT323", "monospace"],
+                        "chunky": ["'ZCOOL KuaiLe'", "cursive"],
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border-wood {
+                border: 4px solid #3d251e;
+                box-shadow:
+                    0 -4px #3d251e,
+                    0 4px #3d251e,
+                    -4px 0 #3d251e,
+                    4px 0 #3d251e,
+                    inset 2px 2px #5d3a30,
+                    inset -2px -2px #2a1915;
+            }
+            .pixel-card-common {
+                border: 4px solid #6b7280;
+                box-shadow: 0 4px 0 #4b5563;
+                background-color: #f4e4bc;
+            }
+            .pixel-card-rare {
+                border: 4px solid #3b82f6;
+                box-shadow: 0 4px 0 #2563eb;
+                background-color: #f4e4bc;
+            }
+            .pixel-card-epic {
+                border: 4px solid #a855f7;
+                box-shadow: 0 4px 0 #9333ea;
+                background-color: #f4e4bc;
+            }
+            .pixel-card-legendary {
+                border: 4px solid #f59e0b;
+                box-shadow: 0 4px 0 #d97706;
+                background-color: #f4e4bc;
+            }
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .parchment-texture {
+                background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            }
+        }
+        body {
+            image-rendering: pixelated;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-[#2a1915] text-[#3d251e]">
+<div class="relative flex h-auto min-h-screen w-full max-w-[430px] mx-auto flex-col overflow-x-hidden shadow-2xl bg-[#5d3a30] parchment-texture">
+<header class="sticky top-0 z-20 bg-wood-dark p-4 pb-4 border-b-4 border-[#2a1915]">
+<div class="flex items-center justify-between">
+<button class="text-white flex size-10 items-center justify-center bg-wood-light border-2 border-[#2a1915] active:translate-y-1">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-white text-2xl font-pixel uppercase tracking-widest leading-none">Seed Selection</h1>
+<h2 class="text-[#f4e4bc] text-lg font-chunky leading-tight">种子库</h2>
+</div>
+<button class="text-white flex size-10 items-center justify-center bg-wood-light border-2 border-[#2a1915] active:translate-y-1">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<nav class="bg-[#4d322b] px-2 pt-2">
+<div class="flex gap-1 overflow-x-auto no-scrollbar">
+<button class="px-4 py-2 bg-parchment border-x-2 border-t-2 border-[#3d251e] rounded-t-md font-chunky text-sm">全部</button>
+<button class="px-4 py-2 bg-wood-dark text-parchment-dark border-x-2 border-t-2 border-[#2a1915] rounded-t-md font-chunky text-sm opacity-80">蔬菜</button>
+<button class="px-4 py-2 bg-wood-dark text-parchment-dark border-x-2 border-t-2 border-[#2a1915] rounded-t-md font-chunky text-sm opacity-80">花卉</button>
+<button class="px-4 py-2 bg-wood-dark text-parchment-dark border-x-2 border-t-2 border-[#2a1915] rounded-t-md font-chunky text-sm opacity-80">香草</button>
+</div>
+</nav>
+<main class="flex-1 p-4 space-y-6 parchment-texture bg-parchment min-h-full">
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="flex items-center gap-1 bg-parchment-dark border-2 border-[#3d251e] px-2 py-1 text-[10px] font-bold uppercase font-pixel">
+<span class="material-symbols-outlined text-xs">filter_alt</span>
+                    Spring
+                </button>
+<button class="flex items-center gap-1 bg-parchment-dark border-2 border-[#3d251e] px-2 py-1 text-[10px] font-bold uppercase font-pixel">
+                    Full Sun
+                </button>
+<button class="flex items-center gap-1 bg-parchment-dark border-2 border-[#3d251e] px-2 py-1 text-[10px] font-bold uppercase font-pixel">
+                    Hardy
+                </button>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Rare Card -->
+<div class="pixel-card-rare flex flex-col p-3 gap-3 relative">
+<div class="flex gap-3">
+<div class="relative w-24 h-24 shrink-0 bg-[#2a1915] border-2 border-[#3d251e]">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB01IA5VFjSLTDuP-g7XLrFZIcC08FAPOWEQiiHaKEepva_5DM6QMrwdl_vCpA63dlmUdsJGQjJcid5Bv8LSn-PA_q0mWESmgqn4MB6YIWAe_ioIZlCZl5Bi8X9vaF774blCXmKr-MKG84U7lSISwvn-TcWn7gNpUvtxRe-STw0WItLH9Qip2_YC_Y99T4YRKG-zFgAZX71ZzpO04jsoPaUAzYp9snQlMOHCrMztFgsqJZEQ--SN1_doJGaQkitXse7G8qMVrGDgveA");'></div>
+<div class="absolute -top-2 -left-2 bg-blue-500 text-white text-[8px] font-pixel px-1 border border-white">RARE</div>
+</div>
+<div class="flex-1">
+<h3 class="font-chunky text-lg text-[#3d251e] leading-tight">樱桃番茄</h3>
+<p class="font-pixel text-sm text-[#5d3a30] leading-none mb-2">CHERRY TOMATO</p>
+<div class="space-y-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span class="font-pixel text-[12px] uppercase">Season: Spring/Summer</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">thermostat</span>
+<span class="font-pixel text-[12px] uppercase">Zone: 10-11</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-sm bg-yellow-200 p-0.5 border border-[#3d251e]">wb_sunny</span>
+<span class="material-symbols-outlined text-sm bg-stone-200 p-0.5 border border-[#3d251e]">potted_plant</span>
+</div>
+<button class="bg-[#4c9a4c] text-white font-pixel text-xs px-3 py-1 border-2 border-[#2a1915] shadow-[2px_2px_0_#2a1915] active:translate-y-[1px] active:shadow-none uppercase">
+                            Collect
+                        </button>
+</div>
+</div>
+<!-- Common Card -->
+<div class="pixel-card-common flex flex-col p-3 gap-3 relative">
+<div class="flex gap-3">
+<div class="relative w-24 h-24 shrink-0 bg-[#2a1915] border-2 border-[#3d251e]">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqMJXZhu8igmGvzv0-dcDDmT2CvFOnaTJwwwMlUrIHo1ldT93FS7fApuS-oLZmfvXjlRAeFgNebdo64XoAjemckXHg-AyZO8BKpFgjJwBnxFJe74srG15W_jySth7aYGciS0rjbJNCGee9_hCklKfVh5xHW3rkxcFJWr4xCESZyPcH_eB-4KVWjYyu_APtzxVNSceIe6aQhf5s-oeqWHNXf4Emka0WZIDM9Y6wqi2i1XFfzhhf57EZsOQUPrV_50vxItOSddvrPq_7");'></div>
+<div class="absolute -top-2 -left-2 bg-gray-500 text-white text-[8px] font-pixel px-1 border border-white">COMMON</div>
+</div>
+<div class="flex-1">
+<h3 class="font-chunky text-lg text-[#3d251e] leading-tight">罗勒</h3>
+<p class="font-pixel text-sm text-[#5d3a30] leading-none mb-2">BASIL</p>
+<div class="space-y-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span class="font-pixel text-[12px] uppercase">Season: Summer</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">thermostat</span>
+<span class="font-pixel text-[12px] uppercase">Zone: 9-11</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-sm bg-yellow-200 p-0.5 border border-[#3d251e]">wb_sunny</span>
+<span class="material-symbols-outlined text-sm bg-stone-200 p-0.5 border border-[#3d251e]">potted_plant</span>
+</div>
+<button class="bg-[#4c9a4c] text-white font-pixel text-xs px-3 py-1 border-2 border-[#2a1915] shadow-[2px_2px_0_#2a1915] active:translate-y-[1px] active:shadow-none uppercase">
+                            Collect
+                        </button>
+</div>
+</div>
+</div>
+<div class="h-24"></div>
+</main>
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-wood-dark border-t-4 border-[#2a1915] flex justify-around items-center py-3 px-6 z-30">
+<div class="flex flex-col items-center gap-0.5 text-parchment-dark opacity-60">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-pixel text-[10px] uppercase">Farm</span>
+</div>
+<div class="flex flex-col items-center gap-0.5 text-[#f59e0b]">
+<span class="material-symbols-outlined text-[24px]">potted_plant</span>
+<span class="font-pixel text-[10px] uppercase">Seeds</span>
+</div>
+<div class="flex flex-col items-center gap-0.5 text-parchment-dark opacity-60">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+<span class="font-pixel text-[10px] uppercase">Journal</span>
+</div>
+<div class="flex flex-col items-center gap-0.5 text-parchment-dark opacity-60">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-pixel text-[10px] uppercase">Profile</span>
+</div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,178 @@
+<!-- Garden Planning 土地规划 -->
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=Noto+Sans+SC:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4ade80",
+                        "wood-dark": "#3d251e",
+                        "wood-mid": "#5d3a1a",
+                        "wood-light": "#8b5e3c",
+                        "parchment": "#f4e4bc",
+                        "blueprint-blue": "#2b5a9e",
+                    },
+                    fontFamily: {
+                        "pixel": ["VT323", "Noto Sans SC", "monospace"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border-wood {
+                box-shadow:
+                    0 -4px 0 0 #3d251e,
+                    0 4px 0 0 #3d251e,
+                    -4px 0 0 0 #3d251e,
+                    4px 0 0 0 #3d251e;
+            }
+            .pixel-border-white {
+                box-shadow:
+                    0 -2px 0 0 #ffffff,
+                    0 2px 0 0 #ffffff,
+                    -2px 0 0 0 #ffffff,
+                    2px 0 0 0 #ffffff;
+            }
+            .pixel-btn-3d {
+                position: relative;
+                box-shadow:
+                    inset -4px -4px 0 0 rgba(0,0,0,0.3),
+                    inset 4px 4px 0 0 rgba(255,255,255,0.3),
+                    0 4px 0 0 #1a2e1a;
+            }
+            .pixel-btn-3d:active {
+                transform: translateY(4px);
+                box-shadow:
+                    inset -2px -2px 0 0 rgba(0,0,0,0.3),
+                    inset 2px 2px 0 0 rgba(255,255,255,0.3),
+                    0 0px 0 0 #1a2e1a;
+            }
+            .parchment-texture {
+                background-color: #f4e4bc;
+                background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            }
+            .blueprint-grid {
+                background-color: #f4e4bc;
+                background-image:
+                    linear-gradient(rgba(139, 94, 60, 0.15) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(139, 94, 60, 0.15) 1px, transparent 1px);
+                background-size: 16px 16px;
+            }
+            .wood-frame {
+                border: 12px solid #5d3a1a;
+                border-image: repeating-linear-gradient(45deg, #5d3a1a, #5d3a1a 10px, #3d251e 10px, #3d251e 20px) 12;
+                box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.3);
+            }
+            .pixel-corners {
+                clip-path: polygon(
+                    0 4px, 4px 4px, 4px 0,
+                    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+                    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+                    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+                );
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#2c1e1a] font-pixel text-wood-dark">
+<div class="relative flex h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-[#3d251e]">
+<div class="flex items-center p-4 justify-between z-10 bg-wood-mid border-b-4 border-wood-dark">
+<button class="bg-wood-light p-2 pixel-corners pixel-btn-3d text-white flex items-center justify-center">
+<span class="material-symbols-outlined !text-xl">arrow_back</span>
+</button>
+<h1 class="text-parchment text-2xl font-bold tracking-wider">土地规划 <span class="text-xs block text-center opacity-70">GARDEN PLANNING</span></h1>
+<div class="w-10"></div>
+</div>
+<div class="flex-1 overflow-y-auto parchment-texture">
+<div class="p-6 pb-2">
+<div class="bg-wood-dark/5 p-3 border-l-4 border-wood-mid italic">
+<h3 class="text-xl font-bold mb-1">设计蓝图</h3>
+<p class="text-sm leading-tight opacity-80">通过选择预设形状或实地走动来标记你的土地范围。</p>
+</div>
+</div>
+<div class="px-4 my-2">
+<div class="relative w-full aspect-square wood-frame blueprint-grid flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined !text-[200px]">explore</span>
+</div>
+<div class="relative w-48 h-48 bg-wood-mid pixel-corners border-b-8 border-r-8 border-wood-dark shadow-2xl flex flex-col items-center justify-center rotate-[-15deg] skew-x-[10deg]">
+<div class="bg-emerald-700 w-[90%] h-[90%] pixel-corners flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-20 grid grid-cols-6 gap-1 p-1">
+<div class="w-1 h-1 bg-white"></div><div class="w-1 h-1 bg-white"></div>
+<div class="w-1 h-1 bg-white"></div><div class="w-1 h-1 bg-white"></div>
+<div class="w-1 h-1 bg-white"></div><div class="w-1 h-1 bg-white"></div>
+</div>
+<span class="text-white text-xs opacity-50 font-bold">草地区域</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-6">
+<div class="bg-wood-dark text-parchment px-3 py-1 pixel-corners text-sm border-2 border-wood-light flex items-center gap-2">
+<span class="material-symbols-outlined !text-xs">straighten</span>
+<span>3.0m x 3.0m</span>
+</div>
+</div>
+<div class="absolute top-6 right-6 flex flex-col gap-2">
+<button class="bg-wood-light w-10 h-10 pixel-corners pixel-btn-3d text-white flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-wood-light w-10 h-10 pixel-corners pixel-btn-3d text-white flex items-center justify-center">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-4 py-4">
+<h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined !text-base">category</span>
+                    预设形状 Preset Shapes
+                </h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="group flex flex-col items-center gap-2">
+<div class="w-full aspect-square bg-wood-dark/10 border-4 border-wood-mid/30 hover:bg-white/40 cursor-pointer flex items-center justify-center transition-colors">
+<div class="w-12 h-12 bg-wood-mid pixel-corners border-2 border-wood-dark"></div>
+</div>
+<span class="text-sm font-bold">正方形</span>
+</div>
+<div class="group flex flex-col items-center gap-2">
+<div class="w-full aspect-square bg-wood-dark/10 border-4 border-wood-mid/30 hover:bg-white/40 cursor-pointer flex items-center justify-center transition-colors">
+<div class="w-16 h-10 bg-wood-mid pixel-corners border-2 border-wood-dark"></div>
+</div>
+<span class="text-sm font-bold">长方形</span>
+</div>
+<div class="group flex flex-col items-center gap-2">
+<div class="w-full aspect-square bg-wood-dark/10 border-4 border-wood-mid/30 hover:bg-white/40 cursor-pointer flex items-center justify-center transition-colors">
+<div class="w-12 h-12 bg-wood-mid rounded-full border-2 border-wood-dark shadow-inner"></div>
+</div>
+<span class="text-sm font-bold">圆形</span>
+</div>
+</div>
+</div>
+<div class="px-4 pb-10">
+<button class="w-full bg-[#15803d] text-white py-5 px-6 pixel-corners pixel-btn-3d flex items-center justify-center gap-4 active:mt-1">
+<span class="material-symbols-outlined !text-4xl">explore</span>
+<div class="text-left">
+<div class="text-xl font-bold leading-none">步行测绘土地</div>
+<div class="text-[10px] uppercase tracking-tighter opacity-80 mt-1">Walk-around Mapping</div>
+</div>
+</button>
+<p class="text-wood-mid/70 text-[10px] text-center mt-3 uppercase tracking-widest font-bold italic">
+                    拿着手机绕着你的花园走一圈
+                </p>
+</div>
+</div>
+<div class="p-4 bg-wood-dark border-t-4 border-wood-mid">
+<button class="w-full bg-[#eab308] text-wood-dark font-bold py-4 pixel-corners pixel-btn-3d text-xl uppercase tracking-widest">
+                确认规划方案
+            </button>
+</div>
+</div>
+</body></html>

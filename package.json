@@ -1,0 +1,40 @@
+{
+  "name": "toody",
+  "version": "0.1.0",
+  "description": "Toody - 你的土地: A deterministic, daily, state-driven life-activity game",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/cli/demo.ts",
+    "demo": "tsx src/cli/demo.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "clean": "rm -rf dist",
+    "db:migrate": "tsx src/storage/migrate.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "commander": "^12.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  },
+  "keywords": [
+    "game",
+    "huangli",
+    "deterministic",
+    "life-activity"
+  ],
+  "license": "MIT"
+}

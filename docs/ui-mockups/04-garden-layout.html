@@ -1,0 +1,170 @@
+<!-- Garden Layout 种植布局 -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Toody - Garden Layout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c9a4c",
+                        "accent": "#f2d388",
+                        "background-light": "#fdf8e1",
+                        "background-dark": "#1a1c1a",
+                        "wood": "#6b4423",
+                        "soil": "#8b5e34",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"],
+                        "pixel": ["VT323", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-shadow {
+                filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.4));
+            }
+            .parchment {
+                background-color: #fdf8e1;
+                background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            }
+            .wood-frame {
+                border: 8px solid #6b4423;
+                box-shadow: inset 0 0 15px rgba(0,0,0,0.5), 0 4px 0 #3d2614;
+                image-rendering: pixelated;
+            }
+            .isometric-grid {
+                transform: rotateX(60deg) rotateZ(45deg);
+                transform-style: preserve-3d;
+            }
+            .pixel-tile {
+                background: #8b5e34;
+                border: 1px solid rgba(255,255,255,0.1);
+                box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2);
+            }
+            .companion-glow {
+                position: absolute;
+                width: 150%;
+                height: 150%;
+                top: -25%;
+                left: -25%;
+                background: radial-gradient(circle, rgba(19, 236, 19, 0.4) 0%, transparent 70%);
+                mask-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h10v10H0V0zm10 10h10v10H10V10zm10 0h10v10H20V10zm10 10h10v10H30V20z' fill='%23000' fill-opacity='1'/%3E%3C/svg%3E");
+                mask-size: 10px 10px;
+                animation: flicker 0.8s steps(2) infinite;
+            }
+            @keyframes flicker {
+                0% { opacity: 0.4; transform: scale(1); }
+                50% { opacity: 0.8; transform: scale(1.05); }
+                100% { opacity: 0.4; transform: scale(1); }
+            }
+            .pixel-border-ui {
+                border: 4px solid #3d2614;
+                box-shadow: 4px 4px 0px #000;
+            }
+        }
+    </style>
+</head>
+<body class="parchment font-display text-[#3d2614] antialiased select-none">
+<div class="relative flex h-screen w-full flex-col overflow-x-hidden">
+<div class="flex items-center p-4 pb-2 justify-between sticky top-0 z-20">
+<div class="flex size-10 items-center justify-center bg-wood pixel-border-ui text-white">
+<span class="material-symbols-outlined cursor-pointer">arrow_back</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<h2 class="font-pixel text-3xl font-bold leading-none tracking-tight">Garden Layout</h2>
+<p class="font-pixel text-lg text-primary leading-none uppercase">种植布局</p>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center h-10 w-10 bg-primary pixel-border-ui text-white">
+<span class="material-symbols-outlined" style="font-size: 24px;">check</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pb-24">
+<div class="px-4 py-4">
+<div class="relative aspect-square w-full wood-frame bg-[#5c4033] flex items-center justify-center overflow-hidden">
+<div class="isometric-grid relative w-[140%] h-[140%] flex-shrink-0">
+<div class="grid grid-cols-8 grid-rows-8 w-full h-full">
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+<div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div><div class="pixel-tile"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-2">
+<div class="flex items-center gap-3 bg-primary/10 p-3 border-2 border-primary/30">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<p class="font-pixel text-lg leading-tight text-primary">Companion Plant: Basil loves being near Tomatoes! (伴生提醒)</p>
+</div>
+</div>
+<div class="flex items-baseline justify-between px-4 pt-4 pb-2">
+<h3 class="font-pixel text-2xl font-bold uppercase">Seeds &amp; Structures</h3>
+<span class="font-pixel text-lg text-primary tracking-widest">PLANTING MODE</span>
+</div>
+<div class="flex gap-4 px-4 py-3 overflow-x-auto no-scrollbar">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 bg-primary px-6 pixel-border-ui text-white">
+<p class="font-pixel text-xl">All</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 bg-white/50 px-6 pixel-border-ui">
+<span class="material-symbols-outlined text-lg">eco</span>
+<p class="font-pixel text-xl">Vegetables</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 bg-white/50 px-6 pixel-border-ui">
+<span class="material-symbols-outlined text-lg">local_florist</span>
+<p class="font-pixel text-xl">Flowers</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 p-4">
+<div class="flex flex-col gap-2 p-3 bg-white/40 pixel-border-ui active:translate-y-1 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover pixel-shadow" style="background-color: #8b5e34;"></div>
+<div>
+<div class="flex justify-between items-center">
+<p class="font-pixel text-xl font-bold">Tomato</p>
+<span class="font-pixel text-lg text-primary">x8</span>
+</div>
+<p class="font-pixel text-sm text-primary/80 uppercase">Companion: Basil</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-3 bg-white/40 pixel-border-ui active:translate-y-1 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover pixel-shadow" style="background-color: #f2d388;"></div>
+<div>
+<div class="flex justify-between items-center">
+<p class="font-pixel text-xl font-bold">Marigold</p>
+<span class="font-pixel text-lg text-primary">x12</span>
+</div>
+<p class="font-pixel text-sm text-primary/80 uppercase">Companion: Tomato</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-wood p-2 pixel-border-ui z-30">
+<button class="flex items-center justify-center w-12 h-12 bg-[#8b5e34] border-2 border-white/20 text-white active:scale-90">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="flex items-center justify-center w-16 h-16 bg-primary border-4 border-[#3d2614] text-white active:scale-90">
+<span class="material-symbols-outlined" style="font-size: 32px;">pan_tool</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 bg-[#8b5e34] border-2 border-white/20 text-white active:scale-90">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+</body></html>

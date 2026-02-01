@@ -1,0 +1,162 @@
+<!-- Daily Opening 晨间播报 -->
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d7a3d",
+                        "accent": "#b88b4a",
+                        "wood": "#5d4037",
+                        "parchment": "#f4e9cd",
+                        "border-dark": "#3e2723",
+                        "leaf": "#82a03c"
+                    },
+                    fontFamily: {
+                        "pixel": ["'Press Start 2P'", "cursive"],
+                        "display": ["'ZCOOL KuaiLe'", "cursive"],
+                        "body": ["'Noto Sans SC'", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer components {
+            .pixel-border {
+                border-style: solid;
+                border-width: 4px;
+                border-image-slice: 2;
+                border-image-width: 2;
+                border-image-outset: 0;
+                border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path d='M0 2h2v2H0zM2 0h2v2H2zM4 2h2v2H4zM2 4h2v2H2z' fill='%235d4037'/></svg>");
+            }
+            .parchment-texture {
+                background-color: #f4e9cd;
+                background-image:
+                    url("https://www.transparenttextures.com/patterns/natural-paper.png"),
+                    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.05) 100%);
+                box-shadow: inset 0 0 40px rgba(139, 94, 52, 0.15);
+            }
+            .pixel-shadow {
+                box-shadow: 4px 4px 0px 0px rgba(62, 39, 35, 0.4);
+            }
+            .pixel-corners {
+                position: relative;
+            }
+            .pixel-corners::before {
+                content: '🌱';
+                position: absolute;
+                top: -8px;
+                left: -8px;
+                font-size: 20px;
+                filter: drop-shadow(2px 2px 0px #3e2723);
+            }
+            .pixel-corners::after {
+                content: '🦋';
+                position: absolute;
+                bottom: -8px;
+                right: -8px;
+                font-size: 20px;
+                filter: drop-shadow(2px 2px 0px #3e2723);
+            }
+            .wooden-panel {
+                background: #8d6e63;
+                border: 4px solid #3e2723;
+                box-shadow: inset -4px -4px 0px #5d4037, inset 4px 4px 0px #a1887f;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#2c1e1a] font-body text-wood">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto bg-[#3e2723]">
+<div class="flex items-center p-4 justify-between bg-[#5d4037] border-b-4 border-[#2c1e1a]">
+<div class="text-parchment flex size-10 items-center justify-center border-2 border-parchment/30">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</div>
+<h1 class="font-pixel text-[12px] text-parchment flex-1 text-center tracking-tighter">DAILY OPENING</h1>
+<div class="w-10"></div>
+</div>
+<div class="flex-1 overflow-y-auto parchment-texture m-3 rounded-sm border-[6px] border-[#5d4037] relative">
+<div class="absolute top-2 left-2 text-xl opacity-80 select-none">🍃</div>
+<div class="absolute top-2 right-2 text-xl opacity-80 select-none">🌸</div>
+<div class="absolute bottom-2 left-2 text-xl opacity-80 select-none">🍄</div>
+<div class="pt-8 px-4">
+<div class="w-full h-40 bg-center bg-no-repeat bg-contain mb-2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjvaB3eI4HggpJmifaUEMsfv3T6R337SDbTsasTEA_9Ut9iNkiX7yr418_jy6stB7Pdcso49mBx9_xMHzFDJN3x2kqhLuucgbz39MaMKFIDcdi1TSCAsZJDNt1T_BK_16BWrLxo1x6jW72zE7Dodqo9b5HjlmHv3-g8YuJM__0IRRTgrPNXX5q0s3lKz4ibieaLfrO_yu3wXSMF7YyOcevBHdmGGPMh9kJXBCiH5PGnbbyYl1QNony0pKH5cA1dBBzL82jQZTNXLdD"); image-rendering: pixelated;'>
+</div>
+<div class="text-center relative py-4 border-y-2 border-wood/20 mx-6">
+<h2 class="font-display text-3xl font-bold text-wood mb-1">2024年3月20日</h2>
+<p class="font-pixel text-[10px] text-accent">LUNAR: 二月十一 · 春分</p>
+</div>
+</div>
+<div class="px-6 py-4">
+<div class="pixel-border bg-white/40 p-4 relative overflow-hidden">
+<div class="absolute -right-2 -top-2 opacity-10 text-6xl">☀️</div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-orange-600">light_mode</span>
+<p class="font-pixel text-[8px] text-primary tracking-widest">WEATHER REPORT</p>
+<p class="font-display text-xl text-wood font-bold">暖阳初升 · 宜远眺</p>
+<div class="flex items-center gap-4 text-sm font-bold text-accent">
+<span>12°C - 21°C</span>
+<span class="w-1 h-1 bg-accent rounded-full"></span>
+<span>湿度 45%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-6 py-2">
+<div class="bg-[#efe1c0] border-2 border-wood/40 p-4 pixel-shadow">
+<h4 class="font-pixel text-[10px] text-center mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_stories</span>
+                        ALMANAC
+                    </h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white/60 p-3 border-2 border-primary/30 flex flex-col items-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<span class="font-display text-primary text-lg font-bold">宜: 播种</span>
+<p class="text-[10px] text-wood/70 font-bold mt-1">适宜新苗扎根</p>
+</div>
+<div class="bg-white/60 p-3 border-2 border-accent/30 flex flex-col items-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-accent"></div>
+<span class="font-display text-accent text-lg font-bold">忌: 重剪</span>
+<p class="text-[10px] text-wood/70 font-bold mt-1">枝叶幼嫩不宜</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-8 py-8 text-center">
+<div class="relative inline-block">
+<span class="absolute -left-6 -top-2 text-2xl text-wood/20">"</span>
+<p class="font-display text-2xl text-wood/90 leading-relaxed italic">
+                        今日土气偏稳，轻动可。
+                    </p>
+<span class="absolute -right-6 bottom-0 text-2xl text-wood/20">"</span>
+</div>
+<div class="mt-4 flex items-center justify-center gap-3">
+<div class="h-px w-6 bg-wood/30"></div>
+<span class="font-pixel text-[8px] text-wood/50">TOODY THE FROG</span>
+<div class="h-px w-6 bg-wood/30"></div>
+</div>
+</div>
+<div class="flex justify-center pb-4 opacity-40">
+<span class="text-xl">🦋</span>
+</div>
+</div>
+<div class="p-4 bg-[#5d4037] border-t-4 border-[#2c1e1a] relative">
+<button class="w-full wooden-panel text-parchment py-4 font-pixel text-[14px] flex items-center justify-center gap-3 active:translate-y-1 active:shadow-none transition-all pixel-shadow">
+<span class="material-symbols-outlined">yard</span>
+                进入今天
+            </button>
+<div class="mt-4 flex justify-center">
+<div class="w-32 h-1.5 bg-[#2c1e1a] rounded-full opacity-40"></div>
+</div>
+</div>
+</div>
+</body></html>

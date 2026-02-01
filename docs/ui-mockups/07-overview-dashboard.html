@@ -1,0 +1,219 @@
+<!-- Overview Dashboard 今日概览 -->
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Toody - RPG Journal Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c9a4c",
+                        "parchment": "#f4e4bc",
+                        "parchment-dark": "#e8d5a7",
+                        "garden-brown": "#5d4037",
+                        "quest-ink": "#2d1b0d",
+                        "pixel-gold": "#d4af37",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"],
+                        "pixel": ["VT323", "monospace"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-parchment text-quest-ink min-h-screen flex flex-col overflow-x-hidden font-display;
+                background-image: url(https://www.transparenttextures.com/patterns/paper-fibers.png);
+            }
+        }
+        .pixel-border {
+            border: 4px solid #5d4037;
+            box-shadow: -4px 0 0 0 #5d4037, 4px 0 0 0 #5d4037, 0 -4px 0 0 #5d4037, 0 4px 0 0 #5d4037;
+            margin: 4px
+        }
+        .pixel-border-gold {
+            border: 4px solid #d4af37;
+            box-shadow: -4px 0 0 0 #d4af37, 4px 0 0 0 #d4af37, 0 -4px 0 0 #d4af37, 0 4px 0 0 #d4af37;
+            margin: 4px
+        }
+        .pixel-border-sm {
+            border: 2px solid #5d4037;
+            box-shadow: -2px 0 0 0 #5d4037, 2px 0 0 0 #5d4037, 0 -2px 0 0 #5d4037, 0 2px 0 0 #5d4037;
+            margin: 2px
+        }
+        .pixel-border-gold-sm {
+            border: 2px solid #d4af37;
+            box-shadow: -2px 0 0 0 #d4af37, 2px 0 0 0 #d4af37, 0 -2px 0 0 #d4af37, 0 2px 0 0 #d4af37;
+            margin: 2px
+        }
+        .quest-card {
+            background-color: rgba(255, 255, 255, 0.4);
+            position: relative
+        }
+        .pixel-button {
+            position: relative;
+            background: #4c9a4c;
+            border-bottom: 4px solid #2d5a2d;
+            image-rendering: pixelated
+        }
+        .pixel-button:active {
+            border-bottom-width: 0;
+            transform: translatey(4px)
+        }
+        .wood-header {
+            background: #8b5e3c;
+            border-bottom: 4px solid #5d4037;
+            box-shadow: 0 4px 0 #3e2723
+        }
+        .status-badge {
+            font-family: "VT323", monospace;
+            letter-spacing: 1px
+        }
+        .progress-segment {
+            background-image: repeating-linear-gradient(90deg, #4c9a4c 0px, #4c9a4c 8px, transparent 8px, transparent 12px);
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/30">
+<header class="wood-header flex items-center p-4 pt-6 pb-4 justify-between sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<div class="pixel-border bg-parchment-dark p-1">
+<div class="w-10 h-10 bg-garden-brown"></div>
+</div>
+<div>
+<h1 class="font-pixel text-2xl text-white leading-none">TOODY</h1>
+<p class="font-pixel text-sm text-parchment-dark leading-none">LVL 12 GARDENER</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="pixel-border-gold bg-pixel-gold p-1 text-white">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 pb-32 px-4 pt-6 max-w-md mx-auto w-full">
+<div class="mb-6">
+<h2 class="font-pixel text-3xl text-garden-brown flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">menu_book</span>
+                今日任务 (QUEST LOG)
+            </h2>
+<div class="h-1 bg-garden-brown/20 w-full mt-1"></div>
+</div>
+<div class="space-y-8">
+<div class="quest-card pixel-border bg-white/40 p-4">
+<div class="absolute -top-4 -left-2 bg-garden-brown text-white font-pixel px-3 py-1 text-sm">ACTIVE</div>
+<div class="flex gap-4">
+<div class="flex-1">
+<h3 class="font-pixel text-2xl text-garden-brown mb-1 leading-none">给番茄浇水</h3>
+<p class="text-xs italic text-garden-brown/70 mb-3">"口渴的植物正在期待着清晨的甘露..."</p>
+<button class="pixel-button w-full py-2 px-4 flex items-center justify-center gap-2 text-white font-pixel text-xl">
+<span class="material-symbols-outlined">water_drop</span>
+<span>完成浇灌 (+5 XP)</span>
+</button>
+</div>
+<div class="w-20 h-20 pixel-border bg-parchment-dark overflow-hidden shrink-0">
+<div class="w-full h-full" style='background-color: #4c9a4c;'></div>
+</div>
+</div>
+</div>
+<div class="quest-card pixel-border bg-white/40 p-4">
+<div class="flex gap-4">
+<div class="flex-1">
+<h3 class="font-pixel text-2xl text-garden-brown mb-1 leading-none">观察幼苗</h3>
+<p class="text-xs italic text-garden-brown/70 mb-3">"在大地深处，微小的生命正在破土而出。"</p>
+<button class="pixel-button w-full py-2 px-4 flex items-center justify-center gap-2 text-white font-pixel text-xl">
+<span class="material-symbols-outlined">visibility</span>
+<span>进行观察 (+3 XP)</span>
+</button>
+</div>
+<div class="w-20 h-20 pixel-border bg-parchment-dark overflow-hidden shrink-0">
+<div class="w-full h-full" style='background-color: #76b947;'></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 mb-6">
+<h2 class="font-pixel text-3xl text-garden-brown flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">local_florist</span>
+                生长状态 (PLANT INFO)
+            </h2>
+<div class="h-1 bg-garden-brown/20 w-full mt-1"></div>
+</div>
+<div class="space-y-6">
+<div class="pixel-border bg-parchment-dark/50 p-4">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-parchment p-1 pixel-border-gold-sm flex items-center justify-center">
+<span class="text-2xl">🍅</span>
+</div>
+<div>
+<p class="font-pixel text-xl text-garden-brown leading-none">矮脚番茄</p>
+<p class="status-badge text-primary text-xs font-bold">生机勃勃</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-2 mb-4">
+<div class="flex flex-col items-center">
+<div class="p-1 pixel-border-sm bg-parchment-dark opacity-50 grayscale">
+<span class="material-symbols-outlined text-xl text-garden-brown">grain</span>
+</div>
+<span class="font-pixel text-[10px] mt-1">种子</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="p-1 pixel-border-sm bg-parchment-dark opacity-50 grayscale">
+<span class="material-symbols-outlined text-xl text-garden-brown">spa</span>
+</div>
+<span class="font-pixel text-[10px] mt-1">发芽</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="p-1 pixel-border-gold-sm bg-white ring-2 ring-pixel-gold/20">
+<span class="material-symbols-outlined text-xl text-primary">psychology_alt</span>
+</div>
+<span class="font-pixel text-[10px] mt-1 text-primary">幼苗</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="p-1 pixel-border-sm bg-parchment-dark opacity-50 grayscale">
+<span class="material-symbols-outlined text-xl text-garden-brown">park</span>
+</div>
+<span class="font-pixel text-[10px] mt-1">成熟</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-end">
+<span class="font-pixel text-[10px] text-garden-brown/70">距成熟还需...</span>
+<span class="font-pixel text-xs text-primary">75%</span>
+</div>
+<div class="w-full bg-garden-brown/20 h-4 pixel-border p-0 overflow-hidden">
+<div class="h-full w-[75%] progress-segment"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 wood-header z-30 flex justify-around items-end px-2 pb-2">
+<button class="flex flex-col items-center gap-1 p-2 bg-parchment-dark pixel-border -translate-y-4">
+<span class="material-symbols-outlined text-2xl text-garden-brown">grid_view</span>
+<span class="font-pixel text-xs text-garden-brown">概览</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-white/70">
+<span class="material-symbols-outlined text-2xl">local_florist</span>
+<span class="font-pixel text-xs">花园</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-white/70">
+<span class="material-symbols-outlined text-2xl">shopping_basket</span>
+<span class="font-pixel text-xs">市集</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-white/70">
+<span class="material-symbols-outlined text-2xl">book_4</span>
+<span class="font-pixel text-xs">图鉴</span>
+</button>
+</nav>
+</body></html>
